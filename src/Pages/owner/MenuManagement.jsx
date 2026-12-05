@@ -55,6 +55,44 @@ function OwnerMenus() {
     }
   };
 
+  const handleDelete = async (menu) => {
+    const result = await Swal.fire({
+      title: "Hapus menu?",
+      text: `Menu "${menu.name}" akan dihapus secara permanen.`,
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#dc2626",
+      cancelButtonColor: "#6b7280",
+      confirmButtonText: "Ya, hapus!",
+      cancelButtonText: "Batal",
+    });
+
+    if (!result.isConfirmed) return;
+
+    try {
+      await api.delete(`/menus/${menu.id}`);
+
+      setMenus((currentMenus) =>
+        currentMenus.filter((item) => item.id !== menu.id),
+      );
+
+      Swal.fire({
+        title: "Berhasil!",
+        text: "Menu berhasil dihapus.",
+        icon: "success",
+        confirmButtonColor: "#3b2418",
+      });
+    } catch (error) {
+      console.error("Delete menu error:", error);
+
+      Swal.fire(
+        "Gagal!",
+        error.response?.data?.message || "Gagal menghapus menu.",
+        "error",
+      );
+    }
+  };
+
   return (
     <div className="flex min-h-screen bg-[#faf8f5]">
       {/* Sidebar */}
@@ -246,26 +284,15 @@ function OwnerMenus() {
                         <div className="flex justify-center gap-2">
                           <button
                             onClick={() =>
-                              Swal.fire(
-                                "Coming Soon",
-                                "Fitur edit menu akan kita buat berikutnya.",
-                                "info",
-                              )
+                              navigate(`/owner/menus/${menu.id}/edit`)
                             }
                             className="rounded-lg bg-blue-50 p-2 text-blue-600 hover:bg-blue-100"
                             title="Edit menu"
                           >
                             <Pencil size={17} />
                           </button>
-
                           <button
-                            onClick={() =>
-                              Swal.fire(
-                                "Coming Soon",
-                                "Fitur hapus menu akan kita buat berikutnya.",
-                                "info",
-                              )
-                            }
+                            onClick={() => handleDelete(menu)}
                             className="rounded-lg bg-red-50 p-2 text-red-600 hover:bg-red-100"
                             title="Delete menu"
                           >

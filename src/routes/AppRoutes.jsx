@@ -8,6 +8,8 @@ import Cart from "../Pages/Cart";
 import MenuManagement from "../Pages/owner/MenuManagement";
 import CreateMenu from "../Pages/owner/CreateMenu";
 import EditMenu from "../Pages/owner/EditMenu";
+import Orders from "../Pages/owner/Orders";
+import Dashboard from "../Pages/owner/Dashboard";
 
 // Halaman sementara
 
@@ -104,7 +106,7 @@ function AppRoutes() {
           path="/owner/dashboard"
           element={
             <ProtectedRoute role="owner">
-              <OwnerDashboard />
+              <Dashboard />
             </ProtectedRoute>
           }
         />
@@ -132,6 +134,15 @@ function AppRoutes() {
           element={
             <ProtectedRoute role="owner">
               <EditMenu />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/owner/orders"
+          element={
+            <ProtectedRoute role="owner">
+              <Orders />
             </ProtectedRoute>
           }
         />
