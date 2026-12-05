@@ -4,6 +4,10 @@ import Login from "../Pages/Login";
 import Register from "../Pages/Register";
 import Home from "../Pages/Home";
 import MenuDetail from "../Pages/MenuDetail";
+import Cart from "../Pages/Cart";
+import MenuManagement from "../Pages/owner/MenuManagement";
+import CreateMenu from "../Pages/owner/CreateMenu";
+import EditMenu from "../Pages/owner/EditMenu";
 
 // Halaman sementara
 
@@ -76,12 +80,21 @@ function AppRoutes() {
             </ProtectedRoute>
           }
         />
-   {/* Halaman detail menu */}
+        {/* Halaman detail menu */}
         <Route
           path="/menu/:id"
           element={
             <ProtectedRoute role="user">
               <MenuDetail />
+            </ProtectedRoute>
+          }
+        />
+        {/* Halaman cart */}
+        <Route
+          path="/cart"
+          element={
+            <ProtectedRoute role="user">
+              <Cart />
             </ProtectedRoute>
           }
         />
@@ -92,6 +105,33 @@ function AppRoutes() {
           element={
             <ProtectedRoute role="owner">
               <OwnerDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/owner/menus"
+          element={
+            <ProtectedRoute role="owner">
+              <MenuManagement />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/owner/menus/create"
+          element={
+            <ProtectedRoute role="owner">
+              <CreateMenu />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/owner/menus/:id/edit"
+          element={
+            <ProtectedRoute role="owner">
+              <EditMenu />
             </ProtectedRoute>
           }
         />

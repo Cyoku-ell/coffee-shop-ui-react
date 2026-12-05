@@ -2,12 +2,26 @@ import { useEffect, useState } from "react";
 import { Coffee } from "lucide-react";
 import api from "../services/api";
 import { useNavigate } from "react-router-dom";
+import { ShoppingCart } from "lucide-react";
+import { LogOut } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
 
 function Home() {
   const [menus, setMenus] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const navigate = useNavigate();
+  const { user, logout } = useAuth();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      navigate("/login");
+    } catch (error) {
+      console.error(error);
+      navigate("/login");
+    }
+  };
 
   useEffect(() => {
     const fetchMenus = async () => {
@@ -43,12 +57,33 @@ function Home() {
   return (
     <div className="min-h-screen bg-[#faf8f5]">
       <header className="bg-[#3b2418] px-8 py-5 text-white">
-        <div className="mx-auto flex max-w-7xl items-center gap-3">
-          <Coffee size={28} />
-          <h1 className="text-xl font-bold">Brew & Bean</h1>
+        <div className="mx-auto flex max-w-7xl items-center justify-between">
+          {/* Logo */}
+          <div className="flex items-center gap-3">
+            <Coffee size={28} />
+            <h1 className="text-xl font-bold">Brew & Bean</h1>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => navigate("/cart")}
+              className="flex items-center gap-2 rounded-xl bg-white/10 px-4 py-3 transition hover:bg-white/20"
+            >
+              <ShoppingCart size={20} />
+              My Cart
+            </button>
+
+            <button
+              onClick={handleLogout}
+              className="flex items-center gap-2 rounded-xl bg-red-500/20 px-4 py-3 text-red-200 transition hover:bg-red-500/30"
+            >
+              <LogOut size={20} />
+              Logout
+            </button>
+          </div>
         </div>
       </header>
-
       <main className="mx-auto max-w-7xl px-8 py-12">
         <section className="mb-10">
           <p className="mb-2 font-medium text-amber-700">

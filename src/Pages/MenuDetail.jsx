@@ -17,7 +17,10 @@ function MenuDetail() {
     const fetchMenu = async () => {
       try {
         const response = await api.get(`/menus/${id}`);
-        setMenu(response.data);
+
+        console.log("DETAIL MENU API:", response.data);
+
+        setMenu(response.data.data);
       } catch (error) {
         console.error(error);
         Swal.fire("Error", "Menu tidak ditemukan.", "error");
